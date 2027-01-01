@@ -17,7 +17,12 @@ export default defineConfig({
   retries: 0,
   reporter: process.env.CI ? [['github'], ['list']] : [['list']],
 
-  use: { baseURL: `http://localhost:${PORT}` },
+  use: {
+    baseURL: `http://localhost:${PORT}`,
+    // The homepage rail scrolls itself ~1s after load; a tile caught mid-fade
+    // reads as a contrast failure. Reduced motion turns that scroll off.
+    contextOptions: { reducedMotion: 'reduce' },
+  },
 
   webServer: {
     // `--strictPort`: vite otherwise walks to the next free port and the suite
